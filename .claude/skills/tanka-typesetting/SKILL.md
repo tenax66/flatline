@@ -183,7 +183,84 @@ description: FLATLINE の短歌ポスト（_posts/*.md）の縦組み組版ル�
 2. `main.scss` に足すなら、`DESIGN.md` の禁則（グロー・ぼかし・グラデーション・影は使わない）を守り、
    どのポスト用かコメントに書く（`/* 2024-09-01-the-children-of-anchor-bay.md */` の形）。
 
-## 11. 仕上げのチェック
+## 11. 横スクロールで読む作品
+
+複数行の組版などで作品が画面幅に収まらず、横スクロールを求められた場合に使う。
+参考: `_posts/2026-11-01-kurayami-oneesan-licks-the-lid-of-an-essel-super-cup.md`、
+`_posts/2026-12-01-voyager-one-light-day.md`。
+
+1. front matter に `disable_swipe_nav: true` を追加する。横スクロール中の記事間スワイプを防ぐ。
+2. `.tanka-area` を記事固有クラスのフレームで包み、下のCSSを記事内に置く。
+   本文・詞書の構造は保ち、`<details>` はフレームの外に置く。
+3. フレームに `data-kurayami-scroll` を付け、既存の
+   `assets/js/kurayami-tanka-scroll.js` を `relative_url` 経由で読み込む。
+   スクリプトは初期位置を右端に揃え、フォント読込・リサイズ時は右端を読んでいる場合だけ追従する。
+   現行実装はページ内の最初のフレームを対象にするので、この形は1記事1フレームで使う。
+
+```html
+<style>
+  /* この作品の本文を横スクロールで読めるようにする。 */
+  .example-scroll-frame .tanka-area { overflow-x: auto; }
+  .example-scroll-frame .tanka {
+    display: block;
+    width: max-content;
+    margin-left: auto;
+    margin-right: auto;
+  }
+</style>
+
+<div class="example-scroll-frame" data-kurayami-scroll>
+  <div class="tanka-area" tabindex="0" role="region" aria-label="作品本文（横スクロール）">
+    <div class="tanka">
+      <!-- 作品の各 p をここに置く -->
+    </div>
+  </div>
+</div>
+<script src="{{ '/assets/js/kurayami-tanka-scroll.js' | relative_url }}" defer></script>
+```
+
+`example-scroll-frame` は記事固有のクラス名に置き換える。
+
+### スクロールできる方向を影で示す
+
+影による案内を求められた場合は、フレームの疑似要素で端に薄い影を重ねる。
+既存スクリプトが付ける `has-more-left` / `has-more-right` を使い、続きがある方向だけ表示する。
+右端から読み始める縦組みでは、初期表示で左の影が出て、左端まで読むと消える。
+左側だけの案内なら、以下を記事内CSSへ追加する。
+
+```css
+.example-scroll-frame { position: relative; }
+.example-scroll-frame::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 20px;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  background: linear-gradient(to right, rgba(55, 48, 35, 0.24), transparent);
+  transition: opacity 600ms ease-out;
+}
+.example-scroll-frame.has-more-left::before {
+  opacity: 1;
+  transition-duration: 200ms;
+}
+```
+
+右側にも必要なら、参考記事の `::after` と `has-more-right` の組み合わせを使う。
+影がスクロール操作を妨げないよう `pointer-events: none` を保つ。全体が収まる幅では影を出さない。
+この端のグラデーションは、今回ユーザーが指定したスクロールの案内として扱い、
+`DESIGN.md` の原則に対する一般的な装飾の例外には広げない。他の装飾は同ガイドに従う。
+共通CSSや既存スクリプトの変更は、この対応だけでは不要。
+
+Chrome・Safari のデスクトップ幅と480px以下で、右端から読み始められること、左端の末尾まで
+スクロールできること、影を付けた場合は続きの有無に応じて表示・非表示になること、
+記事間移動が発火しないこと、リサイズで途中の読書位置が右端に戻らないことを確認する。
+ブラウザが使えない場合はビルド・HTML検証の結果と、実表示が未確認であることを報告する。
+
+## 12. 仕上げのチェック
 
 組み終わったら、そのポストについて次を確認する。
 
