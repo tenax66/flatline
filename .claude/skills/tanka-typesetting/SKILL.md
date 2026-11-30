@@ -158,10 +158,26 @@ description: FLATLINE の短歌ポスト（_posts/*.md）の縦組み組版ル�
 <p class="kotobagaki-padding"><span class="kotobagaki">　　亜細亜</span><br />Ｚ軸に拡張された…</p>
 ```
 
-- `.kotobagaki` は 0.8rem。行頭は全角スペース2つで落とす。
-- `.kotobagaki-padding` は `margin-right: -10px` で、小書きぶん空く行間を詰める。
-  **詞書を入れた `<p>` に必ず併せて付ける。**
-- 詞書と本文は同じ `<p>` の中で `<br />` で分ける（別 `<p>` にすると一首ぶんの間隔が空く）。
+- **詞書の文字サイズと字下げは、縦組み・横組みの両方に適用する。**
+  詞書を `<span class="kotobagaki">　　…</span>` で囲み、0.8remで表示する。
+  本文はこのspanの外に置き、通常サイズで表示する。
+- 字下げは原則として全角スペース2つ。横組みでも縦組みと同じ数を保持する
+  （既存の3字下げ等を2字に揃えない）。
+- 縦組みでは、詞書と本文を同じ `<p>` に入れ、`<br />` で分ける。
+  この `<p>` に `.kotobagaki-padding` を付けて、小書きによって空く行間を詰める。
+- 横組み（`<details>` の `<summary>` 後の本文）でも、詞書の
+  `.kotobagaki` と字下げを残し、`<br />` の後に通常サイズの本文を置く。
+  **横組みで省くのは `.kotobagaki-padding` だけ。** このクラスは
+  `margin-right: -10px` による縦組み専用の行間調整で、文字サイズ・字下げとは別の指定。
+- 横組みの詞書にも通常の字種対応を適用するが、語句・掲載順・空白は保持する。
+
+```html
+<details open><summary>タイトル</summary>
+<span class="kotobagaki">　　亜細亜</span><br />
+Z軸に拡張された…<br />
+</details>
+```
+
 
 ## 9. 空白・改行・行間
 
@@ -268,6 +284,7 @@ Chrome・Safari のデスクトップ幅と480px以下で、右端から読み�
 - [ ] ①の全角 `Ａ１（）` が②で半角に戻っている
 - [ ] ②に `tate-chu-yoko` / `dash` / `rotate-` が残っていない
 - [ ] ルビと圏点は①②の両方にある
+- [ ] 詞書は②でも `.kotobagaki` と同じ字下げを保持し、本文は通常サイズ。②に `.kotobagaki-padding` を持ち込まない
 - [ ] 空白の半角／全角と連続数が①②とも入力どおりになっている
 - [ ] ①②の本文がタグを除くと**同じ読み**になる（下のスクリプトで差分を見る）
 - [ ] `bundle exec jekyll serve` で開き、**Chrome と Safari の両方**、および幅 480px 以下で確認

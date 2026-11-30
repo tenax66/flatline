@@ -21,7 +21,7 @@ category: flatline
 
 [（任意の）]({{ site.baseurl }}/for-any) - 押田桧凪
 
-[二〇二六年十一月十八日、ボイジャー一号が一光日に到達。交信は片道一日、往復二日かけて現在も行われており、いつ途絶えるかは分からない。]({{ site.baseurl }}/voyager-one-light-day) - 神乃
+[☆ﾟ.]({{ site.baseurl }}/voyager-one-light-day) - 神乃
 
 [バーグ]({{ site.baseurl }}/berg) - 京野正午
 
@@ -44,6 +44,8 @@ category: flatline
 [ぷ・れ・い]({{ site.baseurl }}/p-l-a-y) - 田中毬音
 
 [遺伝油田]({{ site.baseurl }}/hereditary-oilfield) - 太朗千尋
+
+[iの単離]({{ site.baseurl }}/isolation-of-i) - 兎田ファルク
 
 [あの星を選んで取り込んで]({{ site.baseurl }}/choose-and-absorb-that-star) - とても青い
 
