@@ -158,10 +158,26 @@ description: FLATLINE の短歌ポスト（_posts/*.md）の縦組み組版ル�
 <p class="kotobagaki-padding"><span class="kotobagaki">　　亜細亜</span><br />Ｚ軸に拡張された…</p>
 ```
 
-- `.kotobagaki` は 0.8rem。行頭は全角スペース2つで落とす。
-- `.kotobagaki-padding` は `margin-right: -10px` で、小書きぶん空く行間を詰める。
-  **詞書を入れた `<p>` に必ず併せて付ける。**
-- 詞書と本文は同じ `<p>` の中で `<br />` で分ける（別 `<p>` にすると一首ぶんの間隔が空く）。
+- **詞書の文字サイズと字下げは、縦組み・横組みの両方に適用する。**
+  詞書を `<span class="kotobagaki">　　…</span>` で囲み、0.8remで表示する。
+  本文はこのspanの外に置き、通常サイズで表示する。
+- 字下げは原則として全角スペース2つ。横組みでも縦組みと同じ数を保持する
+  （既存の3字下げ等を2字に揃えない）。
+- 縦組みでは、詞書と本文を同じ `<p>` に入れ、`<br />` で分ける。
+  この `<p>` に `.kotobagaki-padding` を付けて、小書きによって空く行間を詰める。
+- 横組み（`<details>` の `<summary>` 後の本文）でも、詞書の
+  `.kotobagaki` と字下げを残し、`<br />` の後に通常サイズの本文を置く。
+  **横組みで省くのは `.kotobagaki-padding` だけ。** このクラスは
+  `margin-right: -10px` による縦組み専用の行間調整で、文字サイズ・字下げとは別の指定。
+- 横組みの詞書にも通常の字種対応を適用するが、語句・掲載順・空白は保持する。
+
+```html
+<details open><summary>タイトル</summary>
+<span class="kotobagaki">　　亜細亜</span><br />
+Z軸に拡張された…<br />
+</details>
+```
+
 
 ## 9. 空白・改行・行間
 
@@ -183,7 +199,84 @@ description: FLATLINE の短歌ポスト（_posts/*.md）の縦組み組版ル�
 2. `main.scss` に足すなら、`DESIGN.md` の禁則（グロー・ぼかし・グラデーション・影は使わない）を守り、
    どのポスト用かコメントに書く（`/* 2024-09-01-the-children-of-anchor-bay.md */` の形）。
 
-## 11. 仕上げのチェック
+## 11. 横スクロールで読む作品
+
+複数行の組版などで作品が画面幅に収まらず、横スクロールを求められた場合に使う。
+参考: `_posts/2026-11-01-kurayami-oneesan-licks-the-lid-of-an-essel-super-cup.md`、
+`_posts/2026-12-01-voyager-one-light-day.md`。
+
+1. front matter に `disable_swipe_nav: true` を追加する。横スクロール中の記事間スワイプを防ぐ。
+2. `.tanka-area` を記事固有クラスのフレームで包み、下のCSSを記事内に置く。
+   本文・詞書の構造は保ち、`<details>` はフレームの外に置く。
+3. フレームに `data-kurayami-scroll` を付け、既存の
+   `assets/js/kurayami-tanka-scroll.js` を `relative_url` 経由で読み込む。
+   スクリプトは初期位置を右端に揃え、フォント読込・リサイズ時は右端を読んでいる場合だけ追従する。
+   現行実装はページ内の最初のフレームを対象にするので、この形は1記事1フレームで使う。
+
+```html
+<style>
+  /* この作品の本文を横スクロールで読めるようにする。 */
+  .example-scroll-frame .tanka-area { overflow-x: auto; }
+  .example-scroll-frame .tanka {
+    display: block;
+    width: max-content;
+    margin-left: auto;
+    margin-right: auto;
+  }
+</style>
+
+<div class="example-scroll-frame" data-kurayami-scroll>
+  <div class="tanka-area" tabindex="0" role="region" aria-label="作品本文（横スクロール）">
+    <div class="tanka">
+      <!-- 作品の各 p をここに置く -->
+    </div>
+  </div>
+</div>
+<script src="{{ '/assets/js/kurayami-tanka-scroll.js' | relative_url }}" defer></script>
+```
+
+`example-scroll-frame` は記事固有のクラス名に置き換える。
+
+### スクロールできる方向を影で示す
+
+影による案内を求められた場合は、フレームの疑似要素で端に薄い影を重ねる。
+既存スクリプトが付ける `has-more-left` / `has-more-right` を使い、続きがある方向だけ表示する。
+右端から読み始める縦組みでは、初期表示で左の影が出て、左端まで読むと消える。
+左側だけの案内なら、以下を記事内CSSへ追加する。
+
+```css
+.example-scroll-frame { position: relative; }
+.example-scroll-frame::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 20px;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  background: linear-gradient(to right, rgba(55, 48, 35, 0.24), transparent);
+  transition: opacity 600ms ease-out;
+}
+.example-scroll-frame.has-more-left::before {
+  opacity: 1;
+  transition-duration: 200ms;
+}
+```
+
+右側にも必要なら、参考記事の `::after` と `has-more-right` の組み合わせを使う。
+影がスクロール操作を妨げないよう `pointer-events: none` を保つ。全体が収まる幅では影を出さない。
+この端のグラデーションは、今回ユーザーが指定したスクロールの案内として扱い、
+`DESIGN.md` の原則に対する一般的な装飾の例外には広げない。他の装飾は同ガイドに従う。
+共通CSSや既存スクリプトの変更は、この対応だけでは不要。
+
+Chrome・Safari のデスクトップ幅と480px以下で、右端から読み始められること、左端の末尾まで
+スクロールできること、影を付けた場合は続きの有無に応じて表示・非表示になること、
+記事間移動が発火しないこと、リサイズで途中の読書位置が右端に戻らないことを確認する。
+ブラウザが使えない場合はビルド・HTML検証の結果と、実表示が未確認であることを報告する。
+
+## 12. 仕上げのチェック
 
 組み終わったら、そのポストについて次を確認する。
 
@@ -191,6 +284,7 @@ description: FLATLINE の短歌ポスト（_posts/*.md）の縦組み組版ル�
 - [ ] ①の全角 `Ａ１（）` が②で半角に戻っている
 - [ ] ②に `tate-chu-yoko` / `dash` / `rotate-` が残っていない
 - [ ] ルビと圏点は①②の両方にある
+- [ ] 詞書は②でも `.kotobagaki` と同じ字下げを保持し、本文は通常サイズ。②に `.kotobagaki-padding` を持ち込まない
 - [ ] 空白の半角／全角と連続数が①②とも入力どおりになっている
 - [ ] ①②の本文がタグを除くと**同じ読み**になる（下のスクリプトで差分を見る）
 - [ ] `bundle exec jekyll serve` で開き、**Chrome と Safari の両方**、および幅 480px 以下で確認

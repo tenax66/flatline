@@ -119,6 +119,8 @@ image: /assets/images/ogp_default.png
 
 🐻‍❄️ 兎田ファルク
 
+🟦 とても青い
+
 🎺 [冨岡正太郎](https://twitter.com/left_ov){:target="_blank"}
 
 🏝️ [domeki](https://x.com/d0030m){:target="_blank"}
@@ -148,6 +150,10 @@ image: /assets/images/ogp_default.png
 🍞 [八谷のり](https://x.com/noriko_kenkou){:target="_blank"}
 
 🍥 浜塚ノカ
+
+☘️ 喰み
+
+🥾 早坂
 
 🍅 半田基
 
@@ -184,6 +190,8 @@ image: /assets/images/ogp_default.png
 🌊 マミ
 
 ✨ 三日月李衣
+
+🗡️ 三紙
 
 🫖 [三好しほ](https://x.com/myss_025){:target="_blank"}
 
