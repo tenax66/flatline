@@ -30,6 +30,11 @@ image: /assets/images/ogp_default.png
 
 <i class="fa-brands fa-x-twitter"></i> [青野ゆらぎ](https://x.com/aonoyuragi)のDM
 
+### テーマ詠について
+
+ここでは、「与えられたテーマを連想させる短歌をつくること」をテーマ詠といいます。
+テーマの言葉そのものが短歌に含まれている必要はありません。
+
 ## 過去のテーマ
 
 <table class="table table-striped table-bordered">
@@ -162,8 +167,3 @@ image: /assets/images/ogp_default.png
     </tr>
   </tbody>
 </table>
-
-### テーマ詠について
-
-ここでは、「与えられたテーマを連想させる短歌をつくること」をテーマ詠といいます。
-テーマの言葉そのものが短歌に含まれている必要はありません。
