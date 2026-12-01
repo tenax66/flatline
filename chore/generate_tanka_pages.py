@@ -119,7 +119,7 @@ def generate_tanka_html(title, author, tanka):
         "早坂": "🥾",
         "喰み": "☘️",
         "とても青い": "🟦",
-        "三紙": "🗡️",
+        "三紙": "🫙",
     }
     emoji = emoji_map.get(author, "❓")
 

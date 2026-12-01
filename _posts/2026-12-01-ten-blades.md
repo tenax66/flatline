@@ -4,7 +4,7 @@ title: <ruby>十<rp>（</rp><rt>とお</rt><rp>）</rp></ruby>の刃
 image: /assets/images/ogp_default.png
 author: 三紙
 category: 三紙
-emoji: 🗡️
+emoji: 🫙
 ---
 
 <style>

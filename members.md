@@ -191,7 +191,7 @@ image: /assets/images/ogp_default.png
 
 ✨ 三日月李衣
 
-🗡️ 三紙
+🫙 三紙
 
 🫖 [三好しほ](https://x.com/myss_025){:target="_blank"}
 
