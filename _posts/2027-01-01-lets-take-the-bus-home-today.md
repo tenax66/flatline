@@ -4,7 +4,7 @@ title: "今日こそはバスで帰ろう"
 image: /assets/images/ogp_default.png
 author: "柿の葉寿司100%"
 category: "柿の葉寿司100%"
-emoji: 🚌
+emoji: 🧊
 ---
 
 <div class="tanka-area"><div class="tanka">

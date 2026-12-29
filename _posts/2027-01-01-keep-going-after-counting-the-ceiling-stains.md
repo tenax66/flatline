@@ -4,7 +4,7 @@ title: "天井のシミを数え終わってもやめないで"
 image: /assets/images/ogp_default.png
 author: "わたえい"
 category: "わたえい"
-emoji: 🌡️
+emoji: 🪅
 ---
 
 <div class="tanka-area"><div class="tanka">

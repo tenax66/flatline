@@ -4,7 +4,7 @@ title: "生遊創域=熱"
 image: /assets/images/ogp_default.png
 author: "指物拓"
 category: "指物拓"
-emoji: 🎭
+emoji: 📏
 ---
 
 <div class="tanka-area"><div class="tanka">
