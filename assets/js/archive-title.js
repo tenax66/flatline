@@ -37,8 +37,6 @@
             : fullTitle;
 
         const update = () => {
-            display.textContent = minimumTitle;
-            title.style.minWidth = `${display.getBoundingClientRect().width}px`;
             const width = title.getBoundingClientRect().width;
             const fits = () => display.getBoundingClientRect().width <= width;
             display.replaceChildren(...original.cloneNode(true).childNodes);
@@ -60,6 +58,7 @@
                 if (fits()) return;
             }
             display.textContent = minimumTitle;
+            if (!fits()) display.textContent = '...';
         };
 
         updates.set(title, update);

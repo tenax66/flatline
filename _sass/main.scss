@@ -239,6 +239,7 @@ hr.archive-month-divider {
 /* 標本ラベル風の作者名 */
 .archive-author {
     order: 1;
+    max-width: 40%;
     margin-left: 1rem;
     font-size: 0.9rem;
     letter-spacing: 0.08em;
@@ -256,6 +257,7 @@ hr.archive-month-divider {
 }
 
 .archive-emoji:not(:empty) {
+    flex-shrink: 0;
     margin-right: 0.25em;
 }
 
