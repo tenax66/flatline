@@ -2,20 +2,6 @@
     const segmenter = new Intl.Segmenter();
     const splitText = (text) => Array.from(segmenter.segment(text), ({ segment }) => segment);
 
-    const authorLimit = 12;
-    const authorSuffixLength = 4;
-    for (const author of document.querySelectorAll('.archive-author a')) {
-        const fullName = author.textContent.trim();
-        const characters = splitText(fullName);
-        if (characters.length <= authorLimit) continue;
-
-        const prefix = characters.slice(0, authorLimit - authorSuffixLength).join('');
-        const suffix = characters.slice(-authorSuffixLength).join('');
-        author.textContent = `${prefix}...${suffix}`;
-        author.setAttribute('aria-label', fullName);
-        author.setAttribute('title', fullName);
-    }
-
     const updates = new Map();
     const observer = new ResizeObserver((entries) => {
         for (const { target } of entries) updates.get(target)();

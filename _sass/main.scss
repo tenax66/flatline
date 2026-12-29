@@ -239,13 +239,19 @@ hr.archive-month-divider {
 /* 標本ラベル風の作者名 */
 .archive-author {
     order: 1;
+    min-width: 0;
     max-width: 40%;
     margin-left: 1rem;
     font-size: 0.9rem;
     letter-spacing: 0.08em;
     color: rgba(var(--bs-body-color-rgb), 0.65);
-    white-space: normal;
-    overflow-wrap: anywhere;
+    white-space: nowrap;
+}
+
+.archive-author a {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .archive-item {
