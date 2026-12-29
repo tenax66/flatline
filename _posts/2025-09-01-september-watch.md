@@ -44,7 +44,7 @@ category: flatline
 
 [Watch and Learn]({{ site.baseurl }}/watch-and-learn) - 太朗千尋
 
-[vib.]({{ site.baseurl }}/vib) - 永井文鳥
+[vib.]({{ site.baseurl }}/vib) - ミスター・ジャングルジム, a.k.a. 永井文鳥
 
 [見る魔法]({{ site.baseurl }}/seeing-magic) - なかの
 

@@ -31,7 +31,7 @@ category: flatline
 
 [コムソワ]({{ site.baseurl }}/comme-soi/) - 町田永久
 
-[遺灰のように]({{ site.baseurl }}/like-ashes/) - 永井文鳥
+[遺灰のように]({{ site.baseurl }}/like-ashes/) - ミスター・ジャングルジム, a.k.a. 永井文鳥
 
 [帆船につき]({{ site.baseurl }}/per-sailing-ship/) - 新戸鴎二
 

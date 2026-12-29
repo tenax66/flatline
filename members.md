@@ -125,7 +125,7 @@ image: /assets/images/ogp_default.png
 
 🏝️ [domeki](https://x.com/d0030m){:target="_blank"}
 
-🐦 永井文鳥
+🐦‍⬛ ミスター・ジャングルジム, a.k.a. 永井文鳥
 
 🛣️ 나
 
