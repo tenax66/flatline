@@ -76,6 +76,7 @@ description: FLATLINE の短歌ポスト（_posts/*.md）の縦組み組版ル�
     （`<span class="tate-chu-yoko">!</span>`、`<span class="tate-chu-yoko">－</span>`）。
 - 中身は**半角**で書く（全角を入れると詰めても幅が余る）。
 - 時刻・日付は各数値を個別に包む: `<span class="…">21</span>時<span class="…">23</span>分`。
+- 半角の数値に欧字の単位が続く `10mm` は、数値だけを縦中横にせず、ひと続きの半角表記で横倒しにする。`19時` のように和文の単位が続く場合は、桁数に応じた通常の扱いに従う。
 - 数字以外でも、詰めて1マスに入れたい2文字には使える（`！！`、脚注番号 `(１)`）。
 - Chromium で縦中横グリフが右にズレる件は `.is-blink .tate-chu-yoko-upright` が
   自動補正している。**ポスト側で位置調整を書かない。**
@@ -112,6 +113,9 @@ description: FLATLINE の短歌ポスト（_posts/*.md）の縦組み組版ル�
 
 - 流れの向き（＝下）を指す矢印: `<span class="rotate-negative safari-no-rotate">→</span>`
   （`2026-03-01-tracing-the-in-between.md`、`2026-02-01-invaders-must-die.md`）
+- 読み戻す向き（＝上）を指す矢印: `<span class="rotate-negative safari-no-rotate">←</span>`。
+  向きは首ごとの指定に従う（`2027-01-01-life-play-creation-equals-heat.md` の第1首は下向き、第5首は上向き）。
+  横組みでは原稿の `→` と `←` を保持する。
 - 正立させたい記号（`▲` `★` `◊` `￢` `＝`）: `<span class="rotate-positive">▲</span>`
   （`2025-11-01-result.md`）
 - 絵文字・記号を寝かせたくない: `<span class="safari-rotate">🫵</span>`（`2025-10-01-a4366ef0.md`）
