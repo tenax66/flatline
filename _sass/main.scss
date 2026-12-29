@@ -238,24 +238,36 @@ hr.archive-month-divider {
 
 /* 標本ラベル風の作者名 */
 .archive-author {
-    float: right;
+    order: 1;
     margin-left: 1rem;
-    margin-top: 0.3rem;
     font-size: 0.9rem;
     letter-spacing: 0.08em;
     color: rgba(var(--bs-body-color-rgb), 0.65);
+    white-space: normal;
+    overflow-wrap: anywhere;
 }
 
 .archive-item {
+    display: flex;
+    align-items: baseline;
     margin-bottom: 0.5rem;
-    overflow: hidden;
-    text-overflow: ellipsis;
     white-space: nowrap;
     font-family: "dotgothic16", sans-serif;
 }
 
+.archive-emoji:not(:empty) {
+    margin-right: 0.25em;
+}
+
 .archive-title {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
     color: var(--bs-body-color);
+}
+
+.archive-title-text {
+    display: inline-block;
 }
 
 /* footer */
