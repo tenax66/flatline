@@ -276,6 +276,9 @@ hr.archive-month-divider {
 
 .archive-title-text {
     display: inline-block;
+    width: max-content;
+    /* 字形が文字送りの幅からはみ出しても、末尾が欠けないようにする。 */
+    padding-inline-end: 0.125em;
 }
 
 /* footer */

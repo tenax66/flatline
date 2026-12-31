@@ -45,6 +45,7 @@
             }
             display.textContent = minimumTitle;
             if (!fits()) display.textContent = '...';
+            if (!fits()) display.textContent = '';
         };
 
         updates.set(title, update);
