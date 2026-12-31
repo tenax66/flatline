@@ -55,7 +55,7 @@ image: /assets/images/ogp_default.png
 
 🎸 [オルター堂](https://x.com/_reijio){:target="_blank"}
 
-🚌 柿の葉寿司100%
+🍣 柿の葉寿司100%
 
 🔭 かくサトウ
 
@@ -89,7 +89,7 @@ image: /assets/images/ogp_default.png
 
 🧊 [さくら子](https://x.com/yatuo0){:target="_blank"}
 
-🎭 指物拓
+📏 指物拓
 
 🔼 しかくさんかく
 
@@ -169,7 +169,7 @@ image: /assets/images/ogp_default.png
 
 🤫 [ヒミツー](https://x.com/secret_of_himi2){:target="_blank"}
 
-📺 風子
+🌃 風子
 
 🦊 伏見すず
 
@@ -221,6 +221,6 @@ image: /assets/images/ogp_default.png
 
 🕯️ [留留留](https://x.com/hyellypan)
 
-🌡️ わたえい
+🪅 わたえい
 
 🪞 わなざわ
