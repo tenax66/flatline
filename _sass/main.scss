@@ -271,10 +271,11 @@ hr.archive-month-divider {
     flex: 1;
     min-width: 0;
     overflow: hidden;
+    text-overflow: ellipsis;
     color: var(--bs-body-color);
 }
 
-.archive-title-text {
+.archive-title.is-measured .archive-title-text {
     display: inline-block;
     width: max-content;
     /* 字形が文字送りの幅からはみ出しても、末尾が欠けないようにする。 */

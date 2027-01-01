@@ -3,8 +3,20 @@
     const splitText = (text) => Array.from(segmenter.segment(text), ({ segment }) => segment);
 
     const updates = new Map();
+    const pendingUpdates = new Set();
+    let frame;
+    const scheduleUpdate = (update) => {
+        pendingUpdates.add(update);
+        if (frame !== undefined) return;
+        frame = requestAnimationFrame(() => {
+            frame = undefined;
+            pendingUpdates.forEach((update) => update());
+            pendingUpdates.clear();
+        });
+    };
+
     const observer = new ResizeObserver((entries) => {
-        for (const { target } of entries) updates.get(target)();
+        for (const { target } of entries) scheduleUpdate(updates.get(target));
     });
 
     for (const title of document.querySelectorAll('.archive-title')) {
@@ -23,9 +35,9 @@
             : fullTitle;
 
         const update = () => {
+            display.replaceChildren(...original.cloneNode(true).childNodes);
             const width = title.getBoundingClientRect().width;
             const fits = () => display.getBoundingClientRect().width <= width;
-            display.replaceChildren(...original.cloneNode(true).childNodes);
             if (fits()) {
                 title.removeAttribute('aria-label');
                 title.removeAttribute('title');
@@ -48,10 +60,17 @@
             if (!fits()) display.textContent = '';
         };
 
+        title.classList.add('is-measured');
+        update();
         updates.set(title, update);
+        // A font swap can change the text width while the flex item stays the same size.
+        updates.set(display, update);
         observer.observe(title);
+        observer.observe(display);
     }
 
-    document.fonts.ready.then(() => updates.forEach((update) => update()));
-    document.fonts.addEventListener('loadingdone', () => updates.forEach((update) => update()));
+    const updateAll = () => updates.forEach(scheduleUpdate);
+    document.fonts.ready.then(updateAll);
+    document.fonts.addEventListener('loadingdone', updateAll);
+    document.fonts.addEventListener('loadingerror', updateAll);
 })();
