@@ -7,6 +7,8 @@ author: flatline
 category: flatline
 ---
 
+[2038]({{ site.baseurl }}/2038) - 青野ゆらぎ
+
 [百面相]({{ site.baseurl }}/a-hundred-faces) - 池野飛魚
 
 [gospel]({{ site.baseurl }}/gospel) - 宇佐ふゆき
