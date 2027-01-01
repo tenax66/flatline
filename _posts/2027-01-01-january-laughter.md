@@ -33,9 +33,9 @@ category: flatline
 
 [もう火の粉は当たっているんだよ]({{ site.baseurl }}/the-sparks-are-already-hitting-you) - 小西善仁
 
-[宇宙ではみんなで見たい]({{ site.baseurl }}/in-space-lets-watch-together) - 再生
+[宇宙ではみんなで見たい]({{ site.baseurl }}/in-space-id-watch-with-everyone) - 再生
 
-[生遊創域=熱]({{ site.baseurl }}/life-play-creation-equals-heat) - 指物拓
+[生遊創域=熱]({{ site.baseurl }}/life-plus-play-plus-creation-equals-heat) - 指物拓
 
 [円満具足（我的）]({{ site.baseurl }}/perfect-contentment-my-way) - しかくさんかく
 
