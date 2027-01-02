@@ -2,9 +2,9 @@
 layout: post
 title: 遺灰のように
 image: /assets/images/ogp_default.png
-author: 永井文鳥
-category: 永井文鳥
-emoji: 🐦
+author: ミスター・ジャングルジム, a.k.a. 永井文鳥
+category: ミスター・ジャングルジム, a.k.a. 永井文鳥
+emoji: 🐦‍⬛
 ---
 
 <div class="tanka-area"><div class="tanka">
@@ -20,4 +20,4 @@ emoji: 🐦
 忌避。朝のスマホ画面にふれたとき死者のひたいのようなつめたさ<br />墓地に立つわたしをダウンコートごと押せば空気は実体を持ち<br />抱きしめるみたいに風の両腕がわたしの胴に纏わせる雪<br />遺灰のように雪降りつづく。それでいて墓碑はくろぐろと濡れるのみ<br />懐古とは蛇口を止めてもホースからしばらく流れ続けゆく水<br />
 </details>
 
-永井文鳥
+ミスター・ジャングルジム, a.k.a. 永井文鳥

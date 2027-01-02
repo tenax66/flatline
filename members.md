@@ -55,6 +55,8 @@ image: /assets/images/ogp_default.png
 
 🎸 [オルター堂](https://x.com/_reijio){:target="_blank"}
 
+🍣 柿の葉寿司100%
+
 🔭 かくサトウ
 
 📸 亀田巧
@@ -86,6 +88,8 @@ image: /assets/images/ogp_default.png
 🪽 鷺なみ子
 
 🧊 [さくら子](https://x.com/yatuo0){:target="_blank"}
+
+📏 指物拓
 
 🔼 しかくさんかく
 
@@ -125,7 +129,7 @@ image: /assets/images/ogp_default.png
 
 🏝️ [domeki](https://x.com/d0030m){:target="_blank"}
 
-🐦 永井文鳥
+🐦‍⬛ ミスター・ジャングルジム, a.k.a. 永井文鳥
 
 🛣️ 나
 
@@ -164,6 +168,8 @@ image: /assets/images/ogp_default.png
 🧭 [彦凪　至](https://x.com/hiko6240){:target="_blank"}
 
 🤫 [ヒミツー](https://x.com/secret_of_himi2){:target="_blank"}
+
+🌃 風子
 
 🦊 伏見すず
 
@@ -214,3 +220,7 @@ image: /assets/images/ogp_default.png
 💠 [夜片なぎ](https://x.com/azisai_nagi){:target="_blank"}
 
 🕯️ [留留留](https://x.com/hyellypan)
+
+🪅 わたえい
+
+🪞 わなざわ

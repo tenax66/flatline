@@ -27,7 +27,7 @@ image: /assets/images/ogp_default.png
   {% endif %}
 
   <div class="archive-item">
-    <span class="archive-author">
+    <span class="archive-author" title="{{ post.author | escape }}">
       {% if post.custom_author %}
       <a class="link-reset" href="{{ site.baseurl }}/category/{{ post.custom_author | slugify_author | url_encode }}">{{
         post.author }}</a>
@@ -36,13 +36,13 @@ image: /assets/images/ogp_default.png
         post.author }}</a>
       {% endif %}
     </span>
-    <span class="archive-emoji">{{ post.emoji }} </span>
-    <a href="{{ post.url | relative_url }}" class="archive-title fs-5">
-      {{ post.title | replace: '<br />', '' | replace: '<br>', '' }}
-    </a>
+    <span class="archive-emoji">{{ post.emoji }}</span>
+    <a href="{{ post.url | relative_url }}" class="archive-title fs-5"><span class="archive-title-text">{{ post.title | replace: '<br />', '' | replace: '<br>', '' }}</span></a>
   </div>
   {% endfor %}
 </div>
+
+<script src="{{ '/assets/js/archive-title.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 
 <hr>
 
